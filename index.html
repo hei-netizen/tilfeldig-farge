@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tilfeldig farge</title>
+<style>
+html,body{margin:0;height:100%}
+button{position:fixed;inset:0;width:100%;height:100%;border:0;padding:16px;cursor:pointer;
+background:#fff;color:#111;font:800 clamp(44px,14vw,150px)/1.05 system-ui,sans-serif;
+touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:6px solid currentColor;outline-offset:-18px}
+span{display:block}
+</style>
+</head>
+<body>
+<button id="b"><span id="t" aria-live="polite">Trykk her</span></button>
+<script>
+const farger=[["Blå","#1456ff","#fff"],["Gul","#ffd60a","#111"],["Rød","#e0162b","#fff"]];
+const b=document.getElementById("b"),t=document.getElementById("t");
+b.onclick=()=>{
+  const [navn,bg,tekst]=farger[Math.floor(Math.random()*farger.length)];
+  b.style.background=bg;b.style.color=tekst;t.textContent=navn+"!";
+  // Lite hopp, så trykket synes også når samme farge kommer igjen
+  if(t.animate)t.animate([{transform:"scale(.7)"},{transform:"scale(1.1)"},{transform:"scale(1)"}],{duration:260,easing:"ease-out"});
+};
+</script>
+</body>
+</html>
